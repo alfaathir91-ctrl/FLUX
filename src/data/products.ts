@@ -13,10 +13,6 @@ export const products = defineCatalog<Product>("products", [
     summary: "An AI clip studio that turns one long video into short vertical clips, ready to post.",
     category: "Video",
     status: "Early access",
-    image: {
-      src: "/products/terrastium.webp",
-      alt: "The Terrastium homepage, with the headline “One long video. A feed full of clips.”",
-    },
     url: "https://terrastium.alfaathir91.workers.dev",
     details: [
       "Long recordings such as podcasts, webinars, interviews and livestreams often hold a few moments worth sharing. Terrastium finds them, so you don’t have to search through the footage yourself.",

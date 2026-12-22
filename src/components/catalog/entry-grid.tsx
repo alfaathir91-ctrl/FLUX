@@ -27,42 +27,59 @@ function EntryCard({ catalog, entry, wide }: { catalog: CatalogName; entry: Entr
   const link = entryLink(catalog, entry);
   // The link stretches over the whole card, while only the name is read out.
   const linkClass = "after:absolute after:inset-0";
+  const title = (
+    <h3 className={wide ? "text-title" : "text-heading"}>
+      {!link ? (
+        entry.name
+      ) : link.external ? (
+        <a href={link.href} className={linkClass}>
+          {entry.name}
+        </a>
+      ) : (
+        <Link href={link.href} className={linkClass}>
+          {entry.name}
+        </Link>
+      )}
+    </h3>
+  );
+  const about = (
+    <div>
+      <p className="mb-5 max-w-[34rem] text-lead text-silver">{entry.summary}</p>
+      <EntryFacts entry={entry} />
+      {entry.url && (
+        // Sits above the stretched link, so the button opens the live product itself.
+        <div className="relative z-10 mt-7 w-fit">
+          <ButtonLink href={entry.url}>{`Open ${entry.name}`}</ButtonLink>
+        </div>
+      )}
+    </div>
+  );
   return (
     <li className={wide ? "md:col-span-2" : ""}>
       <Reveal>
-        <article
-          className={`group relative grid gap-6 ${wide ? "md:grid-cols-[1.55fr_1fr] md:items-end md:gap-10" : ""}`}
-        >
-          <div className="orbit-border blade-[3.5rem] aspect-[16/10] overflow-hidden bg-raised before:z-10">
-            <EntryVisual
-              entry={entry}
-              sizes={wide ? "(min-width: 48rem) 60vw, 100vw" : "(min-width: 48rem) 50vw, 100vw"}
-            />
-          </div>
-          <div>
-            <h3 className={wide ? "text-title" : "text-heading"}>
-              {!link ? (
-                entry.name
-              ) : link.external ? (
-                <a href={link.href} className={linkClass}>
-                  {entry.name}
-                </a>
-              ) : (
-                <Link href={link.href} className={linkClass}>
-                  {entry.name}
-                </Link>
-              )}
-            </h3>
-            <p className="mt-3 mb-5 max-w-[34rem] text-lead text-silver">{entry.summary}</p>
-            <EntryFacts entry={entry} />
-            {entry.url && (
-              // Sits above the stretched link, so the button opens the live product itself.
-              <div className="relative z-10 mt-7 w-fit">
-                <ButtonLink href={entry.url}>{`Open ${entry.name}`}</ButtonLink>
-              </div>
-            )}
-          </div>
-        </article>
+        {entry.image ? (
+          <article
+            className={`group relative grid gap-6 ${wide ? "md:grid-cols-[1.55fr_1fr] md:items-end md:gap-10" : ""}`}
+          >
+            <div className="orbit-border blade-[3.5rem] aspect-[16/10] overflow-hidden bg-raised before:z-10">
+              <EntryVisual
+                image={entry.image}
+                sizes={wide ? "(min-width: 48rem) 60vw, 100vw" : "(min-width: 48rem) 50vw, 100vw"}
+              />
+            </div>
+            <div className="grid gap-3">
+              {title}
+              {about}
+            </div>
+          </article>
+        ) : (
+          <article
+            className={`orbit-border blade-[3.5rem] grid gap-6 bg-raised/70 p-8 md:p-14 ${wide ? "md:grid-cols-2 md:gap-16" : ""}`}
+          >
+            {title}
+            {about}
+          </article>
+        )}
       </Reveal>
     </li>
   );

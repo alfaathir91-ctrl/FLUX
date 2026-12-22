@@ -19,9 +19,11 @@ export function EntryDetail({ catalog, entry }: { catalog: CatalogName; entry: E
           <EntryFacts entry={entry} />
         </div>
       </header>
-      <div className="orbit-border group blade-[5rem] mt-14 aspect-[16/9] overflow-hidden bg-raised before:z-10">
-        <EntryVisual entry={entry} sizes="100vw" priority />
-      </div>
+      {entry.image && (
+        <div className="orbit-border group blade-[5rem] mt-14 aspect-[16/9] overflow-hidden bg-raised before:z-10">
+          <EntryVisual image={entry.image} sizes="100vw" priority />
+        </div>
+      )}
       <div className="mt-16 max-w-[42rem] space-y-6 text-lead">
         {entry.details?.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

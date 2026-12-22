@@ -38,7 +38,7 @@ Add an object to the list in `src/data/products.ts`. It appears on the homepage 
 | `url` | | Address of the live product |
 | `details` | | List of paragraphs. Filling it in creates a page at `/products/<slug>`. |
 
-A card opens the detail page if there is one, otherwise `url`. Without an image, the card gets a brand drawing that is unique to its slug.
+A card opens the detail page if there is one, otherwise `url`. Without an image, the card and the detail page show text only.
 
 Images are published as they are, so export them at about 2000 pixels wide, as WebP or AVIF.
 
