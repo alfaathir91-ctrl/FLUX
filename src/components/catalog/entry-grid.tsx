@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import type { Entry } from "@/data/types";
 import { type CatalogName, entryLink } from "@/lib/catalog";
@@ -54,6 +55,12 @@ function EntryCard({ catalog, entry, wide }: { catalog: CatalogName; entry: Entr
             </h3>
             <p className="mt-3 mb-5 max-w-[34rem] text-lead text-silver">{entry.summary}</p>
             <EntryFacts entry={entry} />
+            {entry.url && (
+              // Sits above the stretched link, so the button opens the live product itself.
+              <div className="relative z-10 mt-7 w-fit">
+                <ButtonLink href={entry.url}>{`Open ${entry.name}`}</ButtonLink>
+              </div>
+            )}
           </div>
         </article>
       </Reveal>

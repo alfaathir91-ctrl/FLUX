@@ -12,7 +12,7 @@ export function EntryVisual({ entry, sizes, priority }: { entry: Entry; sizes: s
         fill
         sizes={sizes}
         preload={priority}
-        className="object-cover transition-transform duration-700 ease-flow group-hover:scale-[1.025]"
+        className="object-cover object-top transition-transform duration-700 ease-flow group-hover:scale-[1.025]"
       />
     );
   }

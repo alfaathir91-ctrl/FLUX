@@ -21,7 +21,7 @@ export type Entry<Status extends string = string> = {
   details?: string[];
 };
 
-export type ProductStatus = "In development" | "Beta" | "Live" | "Retired";
+export type ProductStatus = "In development" | "Early access" | "Beta" | "Live" | "Retired";
 export type ExperimentStatus = "Exploring" | "Prototype" | "Paused" | "Became a product";
 
 export type Product = Entry<ProductStatus>;

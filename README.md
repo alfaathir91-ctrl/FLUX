@@ -33,7 +33,7 @@ Add an object to the list in `src/data/products.ts`. It appears on the homepage 
 | `name` | Yes | |
 | `summary` | Yes | One or two sentences for the card |
 | `category` | | Any text |
-| `status` | | `In development`, `Beta`, `Live` or `Retired`. Edit the options in `src/data/types.ts`. |
+| `status` | | `In development`, `Early access`, `Beta`, `Live` or `Retired`. Edit the options in `src/data/types.ts`. |
 | `image` | | `{ src: "/products/file.webp", alt: "What it shows" }`, with the file in `public/products` |
 | `url` | | Address of the live product |
 | `details` | | List of paragraphs. Filling it in creates a page at `/products/<slug>`. |
