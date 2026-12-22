@@ -48,17 +48,15 @@ Experiments work the same way, in `src/data/experiments.ts`.
 
 Set `contactEmail` in `src/data/site.ts`. The contact page then shows the address and an email button for each topic. While it is `null`, the page says that the inbox is not open yet.
 
-## Deploy to Cloudflare on every push
+## Deploy
 
-`wrangler.jsonc` holds the Cloudflare settings. To connect it once:
+The site is live at https://flux.alfaathir91.workers.dev. Every push to `main` builds and publishes it through the Cloudflare Worker `flux`.
 
-1. Push this folder to a GitHub repository.
-2. In the Cloudflare dashboard, open Workers & Pages, create an application and import that repository.
-3. Name the Worker `flux`, the same as in `wrangler.jsonc`.
-4. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
-5. Add the build variable `NEXT_PUBLIC_SITE_URL` with the public address, such as the `workers.dev` address or your domain, without a trailing slash. Canonical links, the sitemap and share previews need it.
+`wrangler.jsonc` holds the Cloudflare settings. The build settings are in the Cloudflare dashboard, under Workers & Pages, `flux`, Settings:
 
-After that, every push to the main branch builds and publishes the site.
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Build variable `NEXT_PUBLIC_SITE_URL`: the public address, without a trailing slash. Canonical links, the sitemap and share previews use it, so change it when you add your own domain.
 
 ## Where things are
 
